@@ -443,5 +443,195 @@
     "ipa": "/ˈvɒlibɔ(ː)l/",
     "pos": "n.",
     "vi": "bóng chuyền"
+  },
+  "music": {
+    "ipa": "/ˈmjuːzɪk/",
+    "pos": "n.",
+    "vi": "âm nhạc"
+  },
+  "room": {
+    "ipa": "/ɹuːm/",
+    "pos": "n.",
+    "vi": "phòng"
+  },
+  "art": {
+    "ipa": "/ɑːt/",
+    "pos": "n.",
+    "vi": "nghệ thuật"
+  },
+  "lunchroom": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "nơi ăn trưa"
+  },
+  "library": {
+    "ipa": "/ˈlaɪbɹi/",
+    "pos": "n.",
+    "vi": "thư viện"
+  },
+  "gym": {
+    "ipa": "/dʒɪm/",
+    "pos": "n.",
+    "vi": "phòng tập thể dục"
+  },
+  "playground": {
+    "ipa": "/ˈpleɪɡɹaʊnd/",
+    "pos": "n.",
+    "vi": "sân chơi"
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n.",
+    "vi": "trường học"
+  },
+  "peas": {
+    "ipa": "/piːz/",
+    "pos": "n.",
+    "vi": "đậu Hà Lan"
+  },
+  "beans": {
+    "ipa": "/biːnz/",
+    "pos": "n.",
+    "vi": "đậu"
+  },
+  "melons": {
+    "ipa": "/ˈmɛlənz/",
+    "pos": "n.",
+    "vi": "dưa"
+  },
+  "onions": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "củ hành"
+  },
+  "potatoes": {
+    "ipa": "/pəˈteɪtəʊz/",
+    "pos": "n.",
+    "vi": "khoai tây"
+  },
+  "tomatoes": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "cà chua"
+  },
+  "corn": {
+    "ipa": "/kɔɹn/",
+    "pos": "n.",
+    "vi": "ngô"
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn̩/",
+    "pos": "n.",
+    "vi": "vườn"
+  },
+  "summer": {
+    "ipa": "/ˈsʌmə(ɹ)/",
+    "pos": "n.",
+    "vi": "mùa hè"
+  },
+  "hats": {
+    "ipa": "/hæts/",
+    "pos": "n.",
+    "vi": "mũ"
+  },
+  "shoes": {
+    "ipa": "/ʃuːz/",
+    "pos": "n.",
+    "vi": "đôi giày"
+  },
+  "cups": {
+    "ipa": "/kʌps/",
+    "pos": "n.",
+    "vi": "cốc"
+  },
+  "plates": {
+    "ipa": "/pleɪts/",
+    "pos": "n.",
+    "vi": "tấm"
+  },
+  "foods": {
+    "ipa": "/fuːdz/",
+    "pos": "n.",
+    "vi": "thực phẩm"
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n.",
+    "vi": "mặt trời"
+  },
+  "picnics": {
+    "ipa": "/ˈpɪknɪks/",
+    "pos": "n.",
+    "vi": "dã ngoại"
+  },
+  "fun": {
+    "ipa": "/fʊn/",
+    "pos": "n.",
+    "vi": "vui vẻ"
+  },
+  "letter": {
+    "ipa": "/-ɾə(ɹ)/",
+    "pos": "n.",
+    "vi": "thư"
+  },
+  "letters": {
+    "ipa": "/ˈlɛtəz/",
+    "pos": "n.",
+    "vi": "chữ cái"
+  },
+  "seven": {
+    "ipa": "/ˈsɛv.ən/",
+    "pos": "n.",
+    "vi": "bảy"
+  },
+  "great": {
+    "ipa": "/ɡɹeɪt/",
+    "pos": "n.",
+    "vi": "Tuyệt"
+  },
+  "words": {
+    "ipa": "/wɜːdz/",
+    "pos": "n.",
+    "vi": "từ"
+  },
+  "jumps": {
+    "ipa": "/dʒʌmps/",
+    "pos": "n.",
+    "vi": "nhảy"
+  },
+  "dog": {
+    "ipa": "/dɑɡ/",
+    "pos": "n.",
+    "vi": "chó"
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n.",
+    "vi": "ngựa"
+  },
+  "fox": {
+    "ipa": "/fɒks/",
+    "pos": "n.",
+    "vi": "cáo"
+  },
+  "deer": {
+    "ipa": "/diːɹ/",
+    "pos": "n.",
+    "vi": "con nai"
+  },
+  "goat": {
+    "ipa": "/ɡɐ̟ʉt/",
+    "pos": "n.",
+    "vi": "con dê"
+  },
+  "girl": {
+    "ipa": "/ɡɵːl/",
+    "pos": "n.",
+    "vi": "con gái"
+  },
+  "cow": {
+    "ipa": "/kaʊ/",
+    "pos": "n.",
+    "vi": "con bò"
   }
 }
