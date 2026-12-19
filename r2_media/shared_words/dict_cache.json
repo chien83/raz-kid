@@ -1,0 +1,447 @@
+{
+  "the": {
+    "ipa": "/ði/",
+    "pos": "adv.",
+    "vi": "cái"
+  },
+  "head": {
+    "ipa": "/hɛd/",
+    "pos": "n.",
+    "vi": "cái đầu"
+  },
+  "body": {
+    "ipa": "/ˈbɒdi/",
+    "pos": "n.",
+    "vi": "thân hình"
+  },
+  "one": {
+    "ipa": "/wan/",
+    "pos": "n.",
+    "vi": "một"
+  },
+  "leg": {
+    "ipa": "/leɪɡ/",
+    "pos": "n.",
+    "vi": "chân"
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "n.",
+    "vi": "hai"
+  },
+  "legs": {
+    "ipa": "/lɛɡz/",
+    "pos": "n.",
+    "vi": "chân"
+  },
+  "three": {
+    "ipa": "/θɹiː/",
+    "pos": "n.",
+    "vi": "ba"
+  },
+  "four": {
+    "ipa": "/foː/",
+    "pos": "n.",
+    "vi": "bốn"
+  },
+  "five": {
+    "ipa": "/fɑev/",
+    "pos": "n.",
+    "vi": "năm"
+  },
+  "six": {
+    "ipa": "/sɪks/",
+    "pos": "n.",
+    "vi": "sáu"
+  },
+  "streets": {
+    "ipa": "/stɹiːts/",
+    "pos": "n.",
+    "vi": "đường phố"
+  },
+  "cars": {
+    "ipa": "/ˈkɑːz/",
+    "pos": "n.",
+    "vi": "xe ô tô"
+  },
+  "buses": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "xe buýt"
+  },
+  "stores": {
+    "ipa": "/stɔːz/",
+    "pos": "n.",
+    "vi": "cửa hàng"
+  },
+  "park": {
+    "ipa": "[paːk]",
+    "pos": "n.",
+    "vi": "công viên"
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "n.",
+    "vi": "to lớn"
+  },
+  "buildings": {
+    "ipa": "/ˈbɪldɪŋz/",
+    "pos": "n.",
+    "vi": "các tòa nhà"
+  },
+  "people": {
+    "ipa": "/ˈpiːpəl/",
+    "pos": "n.",
+    "vi": "mọi người"
+  },
+  "noise": {
+    "ipa": "/nɔɪz/",
+    "pos": "n.",
+    "vi": "tiếng ồn"
+  },
+  "dogs": {
+    "ipa": "/dɑɡz/",
+    "pos": "n.",
+    "vi": "chó"
+  },
+  "go": {
+    "ipa": "/ɡəʉ/",
+    "pos": "n.",
+    "vi": "đi"
+  },
+  "pigs": {
+    "ipa": "/pɪɡz/",
+    "pos": "n.",
+    "vi": "lợn"
+  },
+  "birds": {
+    "ipa": "/bɜːdz/",
+    "pos": "n.",
+    "vi": "chim"
+  },
+  "cats": {
+    "ipa": "/kæts/",
+    "pos": "n.",
+    "vi": "mèo"
+  },
+  "goats": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "dê"
+  },
+  "cows": {
+    "ipa": "/kaʊz/",
+    "pos": "n.",
+    "vi": "bò"
+  },
+  "ducks": {
+    "ipa": "/dʌks/",
+    "pos": "v.",
+    "vi": "vịt"
+  },
+  "animals": {
+    "ipa": "/ˈæn.ɪ.məlz/",
+    "pos": "n.",
+    "vi": "động vật"
+  },
+  "my": {
+    "ipa": "/mi/",
+    "pos": "interjection",
+    "vi": "Của tôi"
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(ɹ)/",
+    "pos": "n.",
+    "vi": "mẹ"
+  },
+  "father": {
+    "ipa": "/ˈfaːðə/",
+    "pos": "n.",
+    "vi": "bố"
+  },
+  "brother": {
+    "ipa": "/ˈbɹɐðɘ(ɹ)/",
+    "pos": "n.",
+    "vi": "anh trai"
+  },
+  "sister": {
+    "ipa": "/ˈsɪs.tə/",
+    "pos": "n.",
+    "vi": "em gái"
+  },
+  "grandfather": {
+    "ipa": "/ˈɡɹæn(d)ˌfɑːðə(r)/",
+    "pos": "n.",
+    "vi": "ông nội"
+  },
+  "grandmother": {
+    "ipa": "/ˈɡɹæn(d)ˌmʌðə(r)/",
+    "pos": "n.",
+    "vi": "bà nội"
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron.",
+    "vi": "Tôi"
+  },
+  "family": {
+    "ipa": "/ˈfɛm(ɘ)li/",
+    "pos": "n.",
+    "vi": "gia đình"
+  },
+  "and": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "Và"
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n.",
+    "vi": "tuyết"
+  },
+  "ice": {
+    "ipa": "[ʌɪs]",
+    "pos": "n.",
+    "vi": "đá"
+  },
+  "skates": {
+    "ipa": "/skeɪts/",
+    "pos": "n.",
+    "vi": "giày trượt"
+  },
+  "sled": {
+    "ipa": "/slɛd/",
+    "pos": "n.",
+    "vi": "xe trượt tuyết"
+  },
+  "snowman": {
+    "ipa": "/ˈsnəʊ.mæn/",
+    "pos": "n.",
+    "vi": "người tuyết"
+  },
+  "mittens": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "găng tay"
+  },
+  "coat": {
+    "ipa": "/kəʊt/",
+    "pos": "n.",
+    "vi": "áo choàng"
+  },
+  "fire": {
+    "ipa": "/ˈfɑeə(ɹ)/",
+    "pos": "n.",
+    "vi": "ngọn lửa"
+  },
+  "winter": {
+    "ipa": "/ˈwɪntɚ/",
+    "pos": "n.",
+    "vi": "mùa đông"
+  },
+  "sweater": {
+    "ipa": "/ˈswetə/",
+    "pos": "n.",
+    "vi": "áo len"
+  },
+  "boots": {
+    "ipa": "/buːts/",
+    "pos": "n.",
+    "vi": "bốt"
+  },
+  "hat": {
+    "ipa": "[hat]",
+    "pos": "n.",
+    "vi": "mũ"
+  },
+  "scarf": {
+    "ipa": "/skɑːf/",
+    "pos": "n.",
+    "vi": "khăn quàng cổ"
+  },
+  "sunglasses": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "kính râm"
+  },
+  "cape": {
+    "ipa": "/keɪp/",
+    "pos": "n.",
+    "vi": "mũi"
+  },
+  "mask": {
+    "ipa": "/mæsk/",
+    "pos": "n.",
+    "vi": "mặt nạ"
+  },
+  "over": {
+    "ipa": "/ˈəʊ.və(ɹ)/",
+    "pos": "n.",
+    "vi": "qua"
+  },
+  "log": {
+    "ipa": "/lɑɡ/",
+    "pos": "n.",
+    "vi": "nhật ký"
+  },
+  "pot": {
+    "ipa": "/pɒt/",
+    "pos": "n.",
+    "vi": "cái nồi"
+  },
+  "hole": {
+    "ipa": "/həʊl/",
+    "pos": "n.",
+    "vi": "hố"
+  },
+  "bike": {
+    "ipa": "[bɐɪk]",
+    "pos": "n.",
+    "vi": "xe đạp"
+  },
+  "bat": {
+    "ipa": "/bæt/",
+    "pos": "n.",
+    "vi": "dơi"
+  },
+  "ball": {
+    "ipa": "/bɔːl/",
+    "pos": "n.",
+    "vi": "quả bóng"
+  },
+  "doll": {
+    "ipa": "/dɒl/",
+    "pos": "n.",
+    "vi": "BÚP BÊ"
+  },
+  "cat": {
+    "ipa": "/kat/",
+    "pos": "n.",
+    "vi": "con mèo"
+  },
+  "chair": {
+    "ipa": "/t͡ʃɛə(ɹ)/",
+    "pos": "n.",
+    "vi": "cái ghế"
+  },
+  "desk": {
+    "ipa": "/dɛsk/",
+    "pos": "n.",
+    "vi": "bàn làm việc"
+  },
+  "book": {
+    "ipa": "/buːk/",
+    "pos": "n.",
+    "vi": "sách"
+  },
+  "paper": {
+    "ipa": "/ˈpeɪpə/",
+    "pos": "n.",
+    "vi": "giấy"
+  },
+  "eraser": {
+    "ipa": "/ɪˈɹeɪzə/",
+    "pos": "n.",
+    "vi": "cục tẩy"
+  },
+  "backpack": {
+    "ipa": "/ˈbæk.pæk/",
+    "pos": "n.",
+    "vi": "balo"
+  },
+  "classroom": {
+    "ipa": "/ˈklɑːsɹʊm/",
+    "pos": "n.",
+    "vi": "lớp học"
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron.",
+    "vi": "chúng tôi"
+  },
+  "draw": {
+    "ipa": "/dɹɔː/",
+    "pos": "n.",
+    "vi": "vẽ tranh"
+  },
+  "saw": {
+    "ipa": "/sɔː/",
+    "pos": "n.",
+    "vi": "cái cưa"
+  },
+  "sand": {
+    "ipa": "/sænd/",
+    "pos": "n.",
+    "vi": "cát"
+  },
+  "hammer": {
+    "ipa": "/ˈhæm.ə(ɹ)/",
+    "pos": "n.",
+    "vi": "cái búa"
+  },
+  "drill": {
+    "ipa": "/dɹɪl/",
+    "pos": "n.",
+    "vi": "máy khoan"
+  },
+  "paint": {
+    "ipa": "/peɪnt/",
+    "pos": "n.",
+    "vi": "sơn"
+  },
+  "glue": {
+    "ipa": "/ɡluː/",
+    "pos": "n.",
+    "vi": "keo dán"
+  },
+  "hang": {
+    "ipa": "[heɪŋ]",
+    "pos": "n.",
+    "vi": "treo"
+  },
+  "a": {
+    "ipa": "/æɪ/",
+    "pos": "n.",
+    "vi": "Một"
+  },
+  "beach": {
+    "ipa": "/biːt͡ʃ/",
+    "pos": "n.",
+    "vi": "bãi biển"
+  },
+  "baseball": {
+    "ipa": "/ˈbeɪs.bɔːl/",
+    "pos": "n.",
+    "vi": "bóng chày"
+  },
+  "basketball": {
+    "ipa": "/ˈbɑːs.kɪt.bɔːl/",
+    "pos": "n.",
+    "vi": "bóng rổ"
+  },
+  "football": {
+    "ipa": "[fʷʊʔt̚bɑɫ]",
+    "pos": "n.",
+    "vi": "bóng đá"
+  },
+  "tennis": {
+    "ipa": "/ˈtɛn.ɪs/",
+    "pos": "n.",
+    "vi": "quần vợt"
+  },
+  "golf": {
+    "ipa": "/ɡɒlf/",
+    "pos": "n.",
+    "vi": "golf"
+  },
+  "soccer": {
+    "ipa": "/ˈsɒk.ə/",
+    "pos": "n.",
+    "vi": "bóng đá"
+  },
+  "volleyball": {
+    "ipa": "/ˈvɒlibɔ(ː)l/",
+    "pos": "n.",
+    "vi": "bóng chuyền"
+  }
+}

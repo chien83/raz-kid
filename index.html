@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kids Reading</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0c245c;
+    --navy-dark: #07173d;
+    --primary: #2563eb;
+    --accent: #f59e0b;
+    --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #173b8a 0%, var(--navy) 55%, var(--navy-dark) 100%);
+    color: #fff;
+    min-height: 100vh;
+  }
+  .header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 23, 61, 0.88); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 0.3px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .search-input {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; padding: 8px 14px; border-radius: 999px; font-family: inherit;
+    font-size: 14px; outline: none; width: 220px;
+  }
+  .search-input::placeholder { color: rgba(255,255,255,0.65); }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 22px 18px 44px; }
+
+  .level-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+  }
+  .lvl-tab {
+    border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1);
+    color: #fff; padding: 7px 15px; border-radius: 999px; font-family: inherit;
+    font-weight: 800; font-size: 14px; cursor: pointer; transition: 0.18s;
+  }
+  .lvl-tab:hover { background: rgba(255,255,255,0.22); }
+  .lvl-tab.active { background: #fff; color: var(--navy); border-color: #fff; }
+
+  .view-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px;
+  }
+  .view-title {
+    font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 10px;
+  }
+  .back-btn {
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+    color: #fff; padding: 8px 16px; border-radius: 999px; font-family: inherit;
+    font-weight: 800; font-size: 14px; cursor: pointer; transition: 0.18s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* LƯỚI THẺ LEVEL (TRANG CHỦ) */
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .level-card {
+    background: #fff; color: #0f172a; border-radius: 18px; overflow: hidden;
+    cursor: pointer; display: flex; flex-direction: column;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.34); transition: transform 0.18s, box-shadow 0.18s;
+    position: relative; border: 3px solid transparent;
+  }
+  .level-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.48); border-color: #fde047; }
+  .level-cover {
+    width: 100%; aspect-ratio: 4 / 3; background: #f1f5f9;
+    position: relative; overflow: hidden;
+  }
+  .level-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .level-cover-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(7,23,61,0.85) 0%, rgba(7,23,61,0.15) 55%, transparent 100%);
+    display: flex; align-items: flex-end; padding: 12px 14px;
+  }
+  .level-big-tag {
+    background: #ef4444; color: #fff; font-size: 16px; font-weight: 900;
+    padding: 4px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    letter-spacing: 0.4px;
+  }
+  .level-info {
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .level-heading { font-size: 18px; font-weight: 900; color: #0c245c; }
+  .level-sub { font-size: 13px; color: #475569; font-weight: 700; display: flex; justify-content: space-between; }
+  .progress-bar {
+    width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 2px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 999px;
+  }
+
+  /* LƯỚI SÁCH BÊN TRONG 1 LEVEL */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+  }
+  .book-card {
+    background: #fff; color: #0f172a; border-radius: 16px; overflow: hidden;
+    text-decoration: none; display: flex; flex-direction: column;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.32); transition: transform 0.18s, box-shadow 0.18s;
+    position: relative;
+  }
+  .book-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0,0,0,0.45); }
+  .cover-box {
+    width: 100%; aspect-ratio: 4 / 3; background: #f1f5f9;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .cover-box img { width: 100%; height: 100%; object-fit: cover; }
+  .lvl-pill {
+    position: absolute; top: 10px; left: 10px;
+    background: #ef4444; color: #fff; font-size: 12px; font-weight: 900;
+    padding: 3px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .done-pill {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--green); color: #fff; font-size: 12px; font-weight: 900;
+    width: 26px; height: 26px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .book-meta { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .book-name { font-size: 16px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; color: #0c245c; }
+  .book-pages { font-size: 13px; color: #64748b; font-weight: 700; }
+
+  .empty { text-align: center; padding: 50px 16px; color: rgba(255,255,255,0.85); font-size: 16px; }
+  @media (max-width: 600px) {
+    .level-grid, .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .search-input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand" onclick="goHomeLevels()">
+    <span style="font-size:26px;">📚</span>
+    <h1>Kids Reading</h1>
+  </div>
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Tìm tên sách..." oninput="handleSearch()" />
+    <span id="summaryCount" style="font-size:13px;font-weight:800;color:#fde047;"></span>
+  </div>
+</header>
+
+<main class="container">
+  <div class="level-tabs" id="levelTabs"></div>
+  <div class="view-bar" id="viewBar" style="display:none;">
+    <div class="view-title" id="viewTitle"></div>
+    <button class="back-btn" onclick="goHomeLevels()">⬅️ Chọn Level khác</button>
+  </div>
+  <div id="mainContent">
+    <div class="empty">⏳ Đang tải thư viện...</div>
+  </div>
+</main>
+
+<script>
+  const DATA_BASE_URL = './github_data';
+  const MEDIA_BASE_URL = './r2_media';
+
+  let allBooks = [];
+  let selectedLevel = null; // null = đang ở màn hình danh sách các Level
+
+  // Thứ tự chuẩn Raz-Kids: AA trước A, sau đó B..Z, Z1, Z2
+  function levelRank(lvl) {
+    const s = String(lvl || '').toUpperCase().trim();
+    if (s === 'AA') return 0;
+    if (s.length === 1 && s >= 'A' && s <= 'Z') return s.charCodeAt(0) - 64;
+    if (s === 'Z1') return 27;
+    if (s === 'Z2') return 28;
+    return 100;
+  }
+
+  function getDoneMap() {
+    try { return JSON.parse(localStorage.getItem('razkids_done_test') || '{}'); }
+    catch { return {}; }
+  }
+
+  async function loadCatalog() {
+    try {
+      const res = await fetch(`${DATA_BASE_URL}/catalog.json?v=${Date.now()}`);
+      if (!res.ok) throw new Error('Không tìm thấy catalog.json');
+      allBooks = await res.json();
+
+      // Hỗ trợ mở thẳng 1 level qua URL (VD: index.html?level=AA)
+      const params = new URLSearchParams(window.location.search);
+      const urlLvl = params.get('level');
+      if (urlLvl && allBooks.some(b => b.level.toUpperCase() === urlLvl.toUpperCase())) {
+        selectedLevel = urlLvl.toUpperCase();
+      }
+      render();
+    } catch (err) {
+      document.getElementById('mainContent').innerHTML =
+        `<div class="empty">⚠️ Không tải được <code>github_data/catalog.json</code>.</div>`;
+    }
+  }
+
+  function goHomeLevels() {
+    selectedLevel = null;
+    document.getElementById('searchInput').value = '';
+    history.replaceState(null, '', 'index.html');
+    render();
+  }
+
+  function openLevel(lvl) {
+    selectedLevel = lvl;
+    document.getElementById('searchInput').value = '';
+    history.replaceState(null, '', `?level=${encodeURIComponent(lvl)}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    render();
+  }
+
+  function handleSearch() {
+    render();
+  }
+
+  function renderLevelTabs() {
+    const levels = [...new Set(allBooks.map(b => String(b.level || 'A').toUpperCase()))]
+      .sort((a, b) => levelRank(a) - levelRank(b));
+    const wrap = document.getElementById('levelTabs');
+    if (!wrap) return;
+    wrap.innerHTML = `
+      <button class="lvl-tab ${!selectedLevel ? 'active' : ''}" onclick="goHomeLevels()">
+        Tất cả (${allBooks.length})
+      </button>
+    ` + levels.map(lvl => `
+      <button class="lvl-tab ${selectedLevel === lvl ? 'active' : ''}" onclick="openLevel('${lvl}')">
+        Level ${lvl}
+      </button>
+    `).join('');
+  }
+
+  function render() {
+    renderLevelTabs();
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const viewBar = document.getElementById('viewBar');
+    const viewTitle = document.getElementById('viewTitle');
+    const main = document.getElementById('mainContent');
+    const summaryCount = document.getElementById('summaryCount');
+    const doneMap = getDoneMap();
+
+    // 1. Nếu người dùng đang gõ tìm kiếm -> hiện kết quả sách khớp trên toàn bộ thư viện
+    if (q) {
+      const list = allBooks.filter(b =>
+        b.title.toLowerCase().includes(q) || b.level.toLowerCase().includes(q)
+      );
+      viewBar.style.display = 'flex';
+      viewTitle.textContent = `🔍 Kết quả tìm kiếm: "${q}"`;
+      summaryCount.textContent = `${list.length} cuốn`;
+      main.innerHTML = renderBookCardsHtml(list, doneMap);
+      return;
+    }
+
+    // 2. Nếu chưa chọn Level -> hiện LƯỚI THẺ ĐẠI DIỆN CÁC LEVEL (AA, A, B...)
+    if (!selectedLevel) {
+      viewBar.style.display = 'none';
+      const groups = {};
+      allBooks.forEach(b => {
+        const lvl = String(b.level || 'A').toUpperCase();
+        if (!groups[lvl]) groups[lvl] = [];
+        groups[lvl].push(b);
+      });
+
+      const sortedLevels = Object.keys(groups).sort((a, b) => levelRank(a) - levelRank(b));
+      summaryCount.textContent = `${sortedLevels.length} Level • ${allBooks.length} cuốn`;
+
+      if (!sortedLevels.length) {
+        main.innerHTML = '<div class="empty">Chưa có sách nào trong thư viện.</div>';
+        return;
+      }
+
+      main.innerHTML = `<div class="level-grid">` + sortedLevels.map(lvl => {
+        const books = groups[lvl];
+        const firstBook = books[0];
+        const coverUrl = `${MEDIA_BASE_URL}/books/${firstBook.slug}/${firstBook.cover || 'page_00.webp'}`;
+        const doneCount = books.filter(b => doneMap[b.slug]).length;
+        const pct = Math.round((doneCount / books.length) * 100);
+        const allDone = doneCount === books.length && books.length > 0;
+
+        return `
+          <div class="level-card" onclick="openLevel('${lvl}')">
+            ${allDone ? '<span class="done-pill" title="Đã hoàn thành cả Level">✔</span>' : ''}
+            <div class="level-cover">
+              <img src="${coverUrl}" alt="Level ${lvl}" loading="lazy" />
+              <div class="level-cover-overlay">
+                <span class="level-big-tag">LEVEL ${lvl}</span>
+              </div>
+            </div>
+            <div class="level-info">
+              <div class="level-heading">Level ${lvl}</div>
+              <div class="level-sub">
+                <span>📚 ${books.length} cuốn</span>
+                <span>✔ ${doneCount}/${books.length}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+      return;
+    }
+
+    // 3. Đang xem danh sách sách bên trong 1 Level cụ thể
+    const list = allBooks.filter(b => String(b.level || '').toUpperCase() === selectedLevel);
+    viewBar.style.display = 'flex';
+    viewTitle.innerHTML = `<span style="background:#ef4444;padding:3px 12px;border-radius:999px;font-size:16px;">LEVEL ${selectedLevel}</span> <span>Danh sách bài đọc</span>`;
+    summaryCount.textContent = `${list.length} cuốn`;
+    main.innerHTML = renderBookCardsHtml(list, doneMap);
+  }
+
+  function renderBookCardsHtml(list, doneMap) {
+    if (!list.length) return '<div class="empty">Không có cuốn sách nào.</div>';
+    return `<div class="grid">` + list.map(b => {
+      const coverUrl = `${MEDIA_BASE_URL}/books/${b.slug}/${b.cover || 'page_00.webp'}`;
+      const isDone = !!doneMap[b.slug];
+      return `
+        <a class="book-card" href="reader.html?book=${encodeURIComponent(b.slug)}">
+          <span class="lvl-pill">LEVEL ${b.level}</span>
+          ${isDone ? '<span class="done-pill" title="Đã hoàn thành Quiz">✔</span>' : ''}
+          <div class="cover-box"><img src="${coverUrl}" alt="${b.title}" loading="lazy" /></div>
+          <div class="book-meta">
+            <div class="book-name">${b.title}</div>
+            <div class="book-pages">📄 ${b.pages_count} trang</div>
+          </div>
+        </a>
+      `;
+    }).join('') + `</div>`;
+  }
+
+  loadCatalog();
+</script>
+</body>
+</html>

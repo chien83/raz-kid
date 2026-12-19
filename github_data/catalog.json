@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "level-aa-fido-gets-dressed",
+    "level": "AA",
+    "title": "Fido Gets Dressed",
+    "pages_count": 11,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-go-go-go",
+    "level": "AA",
+    "title": "Go, Go, Go",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-my-family",
+    "level": "AA",
+    "title": "My Family",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-one-insect",
+    "level": "AA",
+    "title": "One Insect",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-over",
+    "level": "AA",
+    "title": "Over",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-play-ball",
+    "level": "AA",
+    "title": "Play Ball!",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-the-city",
+    "level": "AA",
+    "title": "The City",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-the-classroom",
+    "level": "AA",
+    "title": "The Classroom",
+    "pages_count": 8,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-we-build",
+    "level": "AA",
+    "title": "We Build",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-winter",
+    "level": "AA",
+    "title": "Winter",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  }
+]

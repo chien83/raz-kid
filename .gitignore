@@ -1,0 +1,5 @@
+offline_html/
+_tmp/
+*.bat
+.DS_Store
+Thumbs.db
