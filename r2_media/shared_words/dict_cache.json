@@ -788,5 +788,140 @@
     "ipa": "/spɹɪŋ/",
     "pos": "v.",
     "vi": "mùa xuân"
+  },
+  "coral": {
+    "ipa": "/ˈkɒɹəl/",
+    "pos": "n.",
+    "vi": "san hô"
+  },
+  "seaweed": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "rong biển"
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n.",
+    "vi": "cá"
+  },
+  "crab": {
+    "ipa": "/kɹæb/",
+    "pos": "n.",
+    "vi": "cua"
+  },
+  "starfish": {
+    "ipa": "/ˈstɑː(ɹ)fɪʃ/",
+    "pos": "n.",
+    "vi": "sao biển"
+  },
+  "ocean": {
+    "ipa": "/ˈəʊ.ʃən/",
+    "pos": "n.",
+    "vi": "đại dương"
+  },
+  "waves": {
+    "ipa": "/weɪvz/",
+    "pos": "v.",
+    "vi": "sóng biển"
+  },
+  "rocks": {
+    "ipa": "/ɹɒks/",
+    "pos": "n.",
+    "vi": "đá"
+  },
+  "cliff": {
+    "ipa": "/klɪf/",
+    "pos": "n.",
+    "vi": "vách đá"
+  },
+  "lighthouse": {
+    "ipa": "/ˈlaɪthaʊs/",
+    "pos": "n.",
+    "vi": "ngọn hải đăng"
+  },
+  "coast": {
+    "ipa": "/kəʊst/",
+    "pos": "n.",
+    "vi": "bờ biển"
+  },
+  "dirt": {
+    "ipa": "/dɜːt/",
+    "pos": "n.",
+    "vi": "bụi bẩn"
+  },
+  "shovel": {
+    "ipa": "/ˈʃʌvəl/",
+    "pos": "n.",
+    "vi": "xẻng"
+  },
+  "seed": {
+    "ipa": "/siːd/",
+    "pos": "n.",
+    "vi": "hạt giống"
+  },
+  "sunshine": {
+    "ipa": "/ˈsʌnʃaɪn/",
+    "pos": "n.",
+    "vi": "ánh nắng mặt trời"
+  },
+  "baby": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n.",
+    "vi": "Đứa bé"
+  },
+  "plant": {
+    "ipa": "/plænt/",
+    "pos": "n.",
+    "vi": "thực vật"
+  },
+  "leaf": {
+    "ipa": "/liːf/",
+    "pos": "n.",
+    "vi": "lá cây"
+  },
+  "apple": {
+    "ipa": "/ˈæp.əl/",
+    "pos": "n.",
+    "vi": "quả táo"
+  },
+  "acorn": {
+    "ipa": "/ˈeɪ.kɔːn/",
+    "pos": "n.",
+    "vi": "quả sồi"
+  },
+  "pumpkin": {
+    "ipa": "/ˈpʌmpkɪn/",
+    "pos": "n.",
+    "vi": "bí ngô"
+  },
+  "rake": {
+    "ipa": "/ɹeɪk/",
+    "pos": "n.",
+    "vi": "cái cào"
+  },
+  "moon": {
+    "ipa": "/muːn/",
+    "pos": "proper noun",
+    "vi": "mặt trăng"
+  },
+  "jacket": {
+    "ipa": "/ˈd͡ʒæk.ɪt/",
+    "pos": "n.",
+    "vi": "áo khoác"
+  },
+  "little": {
+    "ipa": "/ˈlɪ.ɾɫ̩/",
+    "pos": "n.",
+    "vi": "nhỏ bé"
+  },
+  "bug": {
+    "ipa": "/bʌɡ/",
+    "pos": "n.",
+    "vi": "sâu bọ"
+  },
+  "mouse": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "chuột"
   }
 }

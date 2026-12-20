@@ -35,9 +35,23 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-it-is-fall",
+    "level": "AA",
+    "title": "It Is Fall",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-jump-over",
     "level": "AA",
     "title": "Jump Over",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-little",
+    "level": "AA",
+    "title": "Little",
     "pages_count": 9,
     "cover": "page_00.webp"
   },
@@ -105,9 +119,30 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-the-coast",
+    "level": "AA",
+    "title": "The Coast",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-the-garden",
     "level": "AA",
     "title": "The Garden",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-the-ocean",
+    "level": "AA",
+    "title": "The Ocean",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-the-plant",
+    "level": "AA",
+    "title": "The Plant",
     "pages_count": 9,
     "cover": "page_00.webp"
   },
