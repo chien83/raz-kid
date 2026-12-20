@@ -63,6 +63,13 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-on",
+    "level": "AA",
+    "title": "On",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-one-insect",
     "level": "AA",
     "title": "One Insect",
@@ -84,6 +91,13 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-pets",
+    "level": "AA",
+    "title": "Pets",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-play-ball",
     "level": "AA",
     "title": "Play Ball!",
@@ -98,9 +112,23 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-summer",
+    "level": "AA",
+    "title": "Summer",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-summer-picnics",
     "level": "AA",
     "title": "Summer Picnics",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-the-backyard",
+    "level": "AA",
+    "title": "The Backyard",
     "pages_count": 9,
     "cover": "page_00.webp"
   },
@@ -157,6 +185,13 @@
     "slug": "level-aa-toys",
     "level": "AA",
     "title": "Toys",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-under",
+    "level": "AA",
+    "title": "Under",
     "pages_count": 9,
     "cover": "page_00.webp"
   },

@@ -923,5 +923,85 @@
     "ipa": "",
     "pos": "n.",
     "vi": "chuột"
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "v.",
+    "vi": "TRÊN"
+  },
+  "swing": {
+    "ipa": "/ˈswɪŋ/",
+    "pos": "n.",
+    "vi": "xích đu"
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n.",
+    "vi": "giường"
+  },
+  "airplane": {
+    "ipa": "/ˈɛəpleɪn/",
+    "pos": "n.",
+    "vi": "máy bay"
+  },
+  "fence": {
+    "ipa": "/fɛns/",
+    "pos": "n.",
+    "vi": "hàng rào"
+  },
+  "table": {
+    "ipa": "/ˈteɪbəl/",
+    "pos": "n.",
+    "vi": "bàn"
+  },
+  "bird": {
+    "ipa": "/bɜd/",
+    "pos": "n.",
+    "vi": "chim"
+  },
+  "goldfish": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "cá vàng"
+  },
+  "turtle": {
+    "ipa": "/ˈtɜːtəl/",
+    "pos": "n.",
+    "vi": "con rùa"
+  },
+  "hamster": {
+    "ipa": "/ˈhæm(p)stɚ/",
+    "pos": "n.",
+    "vi": "chuột đồng"
+  },
+  "swimsuit": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "áo tắm"
+  },
+  "under": {
+    "ipa": "/ˈʊndə/",
+    "pos": "adj.",
+    "vi": "dưới"
+  },
+  "pillow": {
+    "ipa": "/ˈpɪləʊ/",
+    "pos": "n.",
+    "vi": "cái gối"
+  },
+  "umbrella": {
+    "ipa": "/ʌmˈbɹɛlə/",
+    "pos": "n.",
+    "vi": "Chiếc ô"
+  },
+  "hose": {
+    "ipa": "/həʊz/",
+    "pos": "n.",
+    "vi": "vòi nước"
+  },
+  "backyard": {
+    "ipa": "/bækˈjɑːd/",
+    "pos": "n.",
+    "vi": "sân sau"
   }
 }
