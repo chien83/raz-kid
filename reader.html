@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raz-Kids Reader v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0c245c;
+    --navy-dark: #07173d;
+    --sent-hl: #fff3b0;
+    --word-hl: #9cf0be;
+    --primary: #2563eb;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #173b8a 0%, var(--navy) 55%, var(--navy-dark) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    flex: 0 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 10px 16px;
+    background: rgba(7, 23, 61, 0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .back-link {
+    text-decoration: none; background: rgba(255,255,255,0.15); color: #fff;
+    padding: 5px 11px; border-radius: 10px; font-weight: 800; font-size: 13px;
+  }
+  .back-link:hover { background: rgba(255,255,255,0.28); }
+  .badge-level { background: #ef4444; color: #fff; font-weight: 800; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+  .book-title { font-size: 17px; font-weight: 800; }
+  .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-group { display: inline-flex; background: rgba(255,255,255,0.12); border-radius: 999px; padding: 3px; }
+  .pill-btn { border: none; background: transparent; color: rgba(255,255,255,0.85); padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .pill-btn.active { background: #fff; color: var(--navy); }
+  .tool-btn { border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; padding: 6px 12px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .tool-btn:hover { background: rgba(255,255,255,0.24); }
+  .star-box { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; }
+
+  /* VÙNG NỘI DUNG: TỰ CĂN GIỮA & BẬT CUỘN DỌC KHÔNG LÃNG PHÍ KHÔNG GIAN */
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .stage-inner {
+    width: 100%;
+    margin: auto 0; /* Căn giữa đẹp khi nội dung ngắn, tự cuộn mượt khi nội dung dài */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .book-card {
+    background: #fff; color: #1e293b; border-radius: 18px;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.45);
+    width: 100%; max-width: 900px;
+    padding: 18px 22px 14px;
+    display: flex; flex-direction: column;
+  }
+  .book-card.portrait { max-width: 680px; }
+
+  /* Bố cục mặc định (Level thấp / trang bìa): Ảnh to, sắc nét, không thừa khoảng trống */
+  .card-body { display: flex; flex-direction: column; gap: 12px; }
+  .img-wrap {
+    width: 100%;
+    height: clamp(260px, 54dvh, 540px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; padding: 8px;
+    background: #f8fafc; border-radius: 12px; overflow: hidden;
+  }
+  .book-card.cover-mode .img-wrap {
+    height: clamp(320px, 64dvh, 620px);
+    background: #fff; padding: 0;
+  }
+  .img-wrap img { max-width: 100%; max-height: 100%; min-height: 0; flex: 1 1 auto; object-fit: contain; border-radius: 8px; }
+  .img-caption {
+    flex: 0 0 auto; width: 100%; text-align: center;
+    font-size: 13px; line-height: 1.4; color: #475569; font-style: italic; font-weight: 600;
+    padding: 4px 8px; background: #f1f5f9; border-radius: 8px; display: none;
+  }
+
+  .text-col { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .text-zone {
+    min-height: 54px; display: flex; flex-direction: column;
+    gap: 10px; padding: 4px 4px; line-height: 1.5;
+  }
+  .text-para {
+    flex: 0 0 auto; width: 100%; display: flex; flex-wrap: wrap;
+    align-items: center; align-content: flex-start; gap: 4px 6px;
+  }
+  .text-para.para-heading { margin-top: 2px; }
+  .text-para.para-heading .word-tok { color: #0c245c; font-weight: 800; font-style: italic; }
+  .text-para.para-indent .word-tok:first-child { margin-left: 18px; }
+  .word-tok {
+    font-size: 30px; font-weight: 700; color: #111827;
+    padding: 2px 6px; border-radius: 7px; cursor: pointer; user-select: none;
+    transition: background 0.08s;
+  }
+  .word-tok.dense { font-size: 20px; padding: 2px 4px; line-height: 1.55; }
+  .word-tok:hover { background: #e0f2fe; }
+  .word-tok.sent-active { background: var(--sent-hl); }
+  .word-tok.word-active { background: var(--word-hl) !important; transform: scale(1.03); }
+
+  /* Bố cục chia 2 cột trên Desktop cho sách Level cao (nhiều chữ > 25 từ) */
+  @media (min-width: 900px) {
+    .book-card.wide-split { max-width: 1120px; }
+    .book-card.wide-split .card-body {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 20px;
+    }
+    .book-card.wide-split .img-wrap {
+      flex: 0 0 46%;
+      height: clamp(360px, 60dvh, 560px);
+    }
+    .book-card.wide-split .text-col {
+      flex: 1;
+      max-height: clamp(360px, 60dvh, 560px);
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card.wide-split .text-zone {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+  }
+
+  .word-lookup-bar {
+    min-height: 36px; margin-top: 8px; padding: 6px 12px; border-radius: 10px;
+    background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .word-lookup-bar.active-word { background: #ecfdf5; border: 1px solid #86efac; color: #14532d; }
+  .card-footer {
+    display: flex; justify-content: space-between;
+    border-top: 1px solid #e2e8f0; margin-top: 10px; padding-top: 8px;
+    font-size: 13px; color: #64748b; font-weight: 700;
+  }
+
+  .progress-dots { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.28); cursor: pointer; }
+  .dot.active { background: #fde047; transform: scale(1.3); }
+  .rec-bar {
+    margin-top: 8px; display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: rgba(255,255,255,0.12); padding: 7px 14px; border-radius: 12px; font-size: 13px;
+  }
+  .rec-bar audio { height: 32px; }
+
+  .dock {
+    flex: 0 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; padding: 10px 14px 12px;
+    background: rgba(7, 23, 61, 0.78);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-btn {
+    border: none; padding: 10px 18px; border-radius: 12px; font-family: inherit;
+    font-weight: 800; font-size: 14px; cursor: pointer; color: #fff;
+    background: rgba(255,255,255,0.16); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-play { background: #22c55e; min-width: 155px; justify-content: center; }
+  .btn-rec { background: #f97316; }
+  .btn-rec.recording { background: #dc2626; animation: pulse 1.1s infinite; }
+  .btn-quiz-cta { background: linear-gradient(135deg, #f59e0b, #eab308); color: #1e293b; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+  .overlay { position: fixed; inset: 0; background: rgba(7,23,61,0.85); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+  .overlay.show { display: flex; }
+  .modal { background: #fff; color: #1e293b; border-radius: 18px; width: 100%; max-width: 640px; max-height: 88dvh; overflow-y: auto; padding: 22px 24px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .speaker-btn { flex-shrink: 0; border: none; background: #dbeafe; color: #1d4ed8; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+  .opt-btn { width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 8px; border: 2px solid #cbd5e1; border-radius: 12px; background: #f8fafc; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .opt-btn.correct { border-color: var(--green); background: #dcfce7; color: #14532d; }
+  .opt-btn.wrong { border-color: var(--red); background: #fee2e2; color: #7f1d1d; }
+  .explain-box { background: #f1f5f9; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-size: 14px; display: none; }
+  .vocab-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; gap: 10px; }
+  .vocab-word { font-size: 18px; font-weight: 800; color: #0c245c; }
+  .vocab-ipa { font-size: 13px; color: #64748b; margin-left: 6px; }
+  .vocab-pos { font-size: 12px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 1px 6px; border-radius: 6px; margin-left: 6px; }
+  .vocab-vi { font-size: 15px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+
+  .dock-main { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .auto-flip-lbl { font-size: 13px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; margin-left: 4px; }
+  .m-show { display: none; }
+
+  @media (max-width: 640px) {
+    .m-hide { display: none; }
+    .m-show { display: inline; }
+
+    /* Thanh trên gọn 2 hàng, không vỡ dòng */
+    .topbar { padding: 6px 10px; gap: 5px; }
+    .brand { width: 100%; flex-wrap: nowrap; gap: 6px; min-width: 0; }
+    .back-link { white-space: nowrap; flex-shrink: 0; padding: 4px 8px; font-size: 12px; border-radius: 8px; }
+    .badge-level { white-space: nowrap; flex-shrink: 0; font-size: 11px; padding: 3px 8px; }
+    .book-title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+    .toolbar { width: 100%; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toolbar::-webkit-scrollbar { display: none; }
+    .tool-btn { padding: 5px 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; border-radius: 8px; }
+    .pill-btn { padding: 4px 8px; font-size: 11.5px; white-space: nowrap; }
+    .star-box { padding: 4px 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; margin-left: auto; }
+
+    /* Thẻ bài học thoáng rộng, vừa khít 1 màn hình */
+    .stage { padding: 6px 8px; }
+    .book-card { padding: 10px 12px 8px; border-radius: 14px; }
+    .card-body { gap: 8px; }
+    .img-wrap { height: clamp(185px, 35dvh, 270px); padding: 4px; gap: 4px; }
+    .book-card.cover-mode .img-wrap { height: clamp(230px, 47dvh, 370px); }
+    .book-card.cover-mode .text-zone { min-height: 0; padding: 0; }
+    .book-card.cover-mode .text-zone > div { font-size: 19px !important; }
+    .img-caption { font-size: 12px; padding: 3px 6px; }
+    .text-zone { min-height: 40px; gap: 7px; }
+    .word-tok { font-size: 22px; padding: 2px 5px; }
+    .word-tok.dense { font-size: 17px; }
+    .word-lookup-bar { min-height: 30px; margin-top: 6px; padding: 5px 9px; font-size: 12.5px; }
+    .card-footer { margin-top: 6px; padding-top: 6px; font-size: 12px; }
+    .progress-dots { gap: 5px; margin-top: 6px; }
+    .dot { width: 8px; height: 8px; }
+
+    /* Thanh đáy 1 hàng nút chính + dòng tự lật mảnh */
+    .dock { flex-direction: column; gap: 5px; padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); }
+    .dock-main { width: 100%; flex-wrap: nowrap; gap: 6px; }
+    .nav-btn { padding: 9px 11px; font-size: 13px; border-radius: 10px; justify-content: center; white-space: nowrap; }
+    .btn-nav-icon { flex: 1 1 0; min-width: 56px; padding: 9px 10px; font-size: 15px; }
+    .btn-play { flex: 0 0 auto; min-width: 0; padding: 9px 14px; }
+    .btn-rec { flex: 0 0 auto; padding: 9px 12px; }
+    .btn-quiz-cta { flex: 1 1 0; min-width: 72px; padding: 9px 10px; }
+    .auto-flip-lbl { font-size: 12px; margin-left: 0; opacity: 0.9; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="back-link" id="backLink">⬅️ Thư viện</a>
+    <span class="badge-level" id="lvlBadge">LEVEL</span>
+    <span class="book-title" id="bookTitle">Đang tải...</span>
+  </div>
+  <div class="toolbar">
+    <div class="pill-group" id="voiceGroup" style="display:none;">
+      <button class="pill-btn active" id="vTeacherBtn" onclick="setVoice('teacher')">👩‍🏫 Cô giáo (Ava)</button>
+      <button class="pill-btn" id="vKidBtn" onclick="setVoice('kid')">👧 Trẻ em (Ana)</button>
+    </div>
+    <select class="tool-btn" id="speedSel" onchange="setSpeed(this.value)" style="background:#1e3a8a;">
+      <option value="0.8">0.8x Chậm</option>
+      <option value="1" selected>1.0x Chuẩn</option>
+      <option value="1.15">1.15x Nhanh</option>
+    </select>
+    <button class="tool-btn" onclick="openVocab()">📖 Từ vựng</button>
+    <button class="tool-btn" onclick="openQuiz()">🎯 Quiz</button>
+    <div class="star-box">⭐ <span id="starCount">0</span></div>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="stage-inner">
+    <div class="book-card" id="bookCard">
+      <div class="card-body">
+        <div class="img-wrap"><img id="pageImg" src="" alt="Illustration" /><div class="img-caption" id="imgCaption"></div></div>
+        <div class="text-col">
+          <div class="text-zone" id="textZone"></div>
+          <div class="word-lookup-bar" id="wordLookupBar">
+            <span id="wordLookupText">💡 Chạm vào bất kỳ từ nào để nghe phát âm & xem nghĩa.</span>
+            <label style="font-size:12px;color:#64748b;display:inline-flex;align-items:center;gap:4px;cursor:pointer;flex-shrink:0;">
+              <input type="checkbox" id="showMeaningChk" checked /> Hiện nghĩa
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span id="footerLeft"></span>
+        <span id="footerRight"></span>
+      </div>
+    </div>
+
+    <div class="progress-dots" id="progressDots"></div>
+
+    <div class="rec-bar" id="recBar">
+      <span>🎙️ Bản thu âm trang này:</span>
+      <audio id="recPlayback" controls></audio>
+    </div>
+  </div>
+</main>
+
+<footer class="dock">
+  <div class="dock-main">
+    <button class="nav-btn btn-nav-icon" id="prevBtn" onclick="renderPage(curIdx-1,true)" title="Trang trước">⬅️<span class="m-hide"> Trang trước</span></button>
+    <button class="nav-btn btn-play" id="playBtn" onclick="togglePlay()">▶️ Nghe đọc</button>
+    <button class="nav-btn btn-rec" id="recBtn" onclick="toggleRecord()">🎤 <span class="m-hide">Thu âm đọc</span><span class="m-show">Thu âm</span></button>
+    <button class="nav-btn btn-nav-icon" id="nextBtn" onclick="nextPage()" title="Trang sau"><span class="m-hide">Trang sau </span>➡️</button>
+  </div>
+  <label class="auto-flip-lbl">
+    <input type="checkbox" id="autoFlipChk" checked /> Tự lật trang
+  </label>
+</footer>
+
+<audio id="audioPlayer"></audio>
+<audio id="wordAudio"></audio>
+<audio id="quizAudio"></audio>
+
+<div class="overlay" id="vocabOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📖 Từ vựng trọng tâm</h2>
+      <button class="tool-btn" style="background:#e2e8f0;color:#1e293b;border:none;" onclick="closeVocab()">Đóng ✕</button>
+    </div>
+    <div id="vocabList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="quizOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span style="font-weight:800;color:var(--primary);" id="quizProgress"></span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="tool-btn" style="background:#e0f2fe;color:#0369a1;border:none;" onclick="closeQuiz()">📖 Xem lại sách</button>
+        <button onclick="closeQuiz()" title="Đóng" style="border:none;background:#fee2e2;color:#dc2626;width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">✕</button>
+      </div>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<script>
+  // Khi đưa media lên Cloudflare R2, chỉ cần đổi MEDIA_BASE_URL thành "https://media.tienganh247.fun"
+  const DATA_BASE_URL = './github_data';
+  const MEDIA_BASE_URL = './r2_media';
+
+  let book = null;
+  let curIdx = 0, curVoice = 'teacher', curSpeed = 1.0, stars = 0, rafId = null, autoFlipTimer = null;
+  let mediaRecorder = null, recChunks = [];
+  const pageRecordings = {};
+  let qIdx = 0, qAnswered = false, qPool = [], qWrong = [], earnedStars = false;
+
+  const audio = document.getElementById('audioPlayer');
+  const wordAudio = document.getElementById('wordAudio');
+  const quizAudio = document.getElementById('quizAudio');
+
+  // Ẩn nút "Thư viện" nếu đang nhúng trong #player-screen của tienganh247
+  if (window.parent && window.parent !== window) {
+    document.getElementById('backLink').style.display = 'none';
+  }
+
+  async function boot() {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('book');
+    if (!slug) {
+      document.getElementById('bookTitle').textContent = 'Thiếu mã sách (?book=...)';
+      return;
+    }
+    try {
+      const res = await fetch(`${DATA_BASE_URL}/books/${slug}/book.json?v=${Date.now()}`);
+      if (!res.ok) throw new Error('Không tìm thấy book.json');
+      book = await res.json();
+      initBook();
+    } catch (err) {
+      document.getElementById('bookTitle').textContent = 'Lỗi tải sách!';
+      document.getElementById('textZone').innerHTML = `<p style="color:#dc2626;font-weight:700;">Không tải được dữ liệu sách (${slug}).</p>`;
+    }
+  }
+
+  function mediaBookUrl(filename) {
+    return `${MEDIA_BASE_URL}/books/${book.slug}/${filename}`;
+  }
+
+  function initBook() {
+    document.title = `${book.title} (Level ${book.level})`;
+    document.getElementById('lvlBadge').textContent = 'LEVEL ' + book.level;
+    document.getElementById('bookTitle').textContent = book.title;
+    if (!book.is_landscape) document.getElementById('bookCard').classList.add('portrait');
+    if ((book.voices_available || []).length > 1) document.getElementById('voiceGroup').style.display = 'inline-flex';
+
+    const dots = document.getElementById('progressDots');
+    dots.innerHTML = '';
+    book.pages.forEach((p, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot'; d.title = p.is_cover ? 'Bìa sách' : ('Trang ' + p.page_num);
+      d.onclick = () => renderPage(i, true);
+      dots.appendChild(d);
+    });
+    renderPage(0, false);
+  }
+
+  function getPageVoiceData(p) {
+    if (p.voices && p.voices[curVoice]) return p.voices[curVoice];
+    return { audio: p.audio, words: p.words || [] };
+  }
+
+  function renderPage(idx, autoPlay) {
+    stopAudio();
+    curIdx = idx;
+    const p = book.pages[curIdx];
+    const card = document.getElementById('bookCard');
+    const hasImg = !!p.image;
+    const isDense = !p.is_cover && (p.tokens || []).length > 25;
+
+    card.classList.toggle('cover-mode', !!p.is_cover);
+    card.classList.toggle('wide-split', isDense && hasImg);
+
+    document.querySelector('.img-wrap').style.display = hasImg ? 'flex' : 'none';
+    document.getElementById('pageImg').src = hasImg ? mediaBookUrl(p.image) : '';
+    const capEl = document.getElementById('imgCaption');
+    if (capEl) {
+      if (hasImg && p.caption) { capEl.textContent = p.caption; capEl.style.display = 'block'; }
+      else { capEl.textContent = ''; capEl.style.display = 'none'; }
+    }
+    document.getElementById('footerLeft').textContent = `${book.title} • Level ${book.level}`;
+    document.getElementById('footerRight').textContent = p.is_cover ? 'Cover' : ('Trang ' + p.page_num);
+    document.getElementById('wordLookupBar').style.display = p.is_cover ? 'none' : 'flex';
+    document.getElementById('wordLookupBar').classList.remove('active-word');
+    document.getElementById('wordLookupText').textContent = '💡 Chạm vào bất kỳ từ nào để nghe phát âm & xem nghĩa.';
+
+    const tz = document.getElementById('textZone'); tz.innerHTML = '';
+    if (p.is_cover) {
+      tz.innerHTML = `<div style="width:100%;text-align:center;font-size:24px;font-weight:800;color:#0c245c;">${p.display_text}</div>`;
+    } else {
+      const paraGroups = [];
+      p.tokens.forEach((tok, i) => {
+        const pIdx = tok.para_idx ?? 0;
+        if (!paraGroups.length || paraGroups[paraGroups.length - 1].pIdx !== pIdx) {
+          paraGroups.push({ pIdx, isHeading: !!tok.is_heading, items: [] });
+        }
+        paraGroups[paraGroups.length - 1].items.push({ tok, i });
+      });
+      const multiPara = paraGroups.length > 1;
+      paraGroups.forEach(g => {
+        const pDiv = document.createElement('div');
+        pDiv.className = 'text-para' + (g.isHeading ? ' para-heading' : (multiPara && isDense ? ' para-indent' : ''));
+        g.items.forEach(({ tok, i }) => {
+          const s = document.createElement('span');
+          s.className = 'word-tok' + (isDense ? ' dense' : '');
+          s.dataset.idx = i; s.dataset.sent = tok.sent_idx; s.textContent = tok.text;
+          s.onclick = () => playSingleWord(i, tok.key, tok.text);
+          pDiv.appendChild(s);
+        });
+        tz.appendChild(pDiv);
+      });
+    }
+
+    document.getElementById('prevBtn').disabled = (curIdx === 0);
+    const nb = document.getElementById('nextBtn');
+    const isLast = (curIdx === book.pages.length - 1);
+    nb.innerHTML = isLast ? '🎯 <span class="m-hide">Làm </span>Quiz<span class="m-hide"> (+50 ⭐)</span>' : '<span class="m-hide">Trang sau </span>➡️';
+    nb.className = isLast ? 'nav-btn btn-quiz-cta' : 'nav-btn btn-nav-icon';
+
+    const recBar = document.getElementById('recBar');
+    if (pageRecordings[curIdx]) { recBar.style.display = 'flex'; document.getElementById('recPlayback').src = pageRecordings[curIdx]; }
+    else recBar.style.display = 'none';
+
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === curIdx));
+    const vd = getPageVoiceData(p);
+    audio.src = mediaBookUrl(vd.audio);
+    audio.playbackRate = curSpeed;
+    audio.load();
+    if (autoPlay) setTimeout(startPlay, 180);
+  }
+
+  function clearHL() { document.querySelectorAll('.word-tok').forEach(el => el.classList.remove('sent-active', 'word-active')); }
+  function applyHL(tIdx, sentHL) {
+    const p = book.pages[curIdx];
+    const activeSent = p.tokens[tIdx]?.sent_idx;
+    document.querySelectorAll('.word-tok').forEach(el => {
+      el.classList.toggle('sent-active', sentHL && Number(el.dataset.sent) === activeSent);
+      el.classList.toggle('word-active', Number(el.dataset.idx) === tIdx);
+    });
+  }
+
+  function syncLoop() {
+    const p = book.pages[curIdx];
+    const t = audio.currentTime;
+    if (!p.is_cover) {
+      const ws = getPageVoiceData(p).words || [];
+      for (let i = 0; i < ws.length; i++) {
+        if (t >= ws[i].start - 0.03 && t <= ws[i].end + 0.15) { applyHL(ws[i].token_idx, true); break; }
+      }
+    }
+    if (!audio.paused && !audio.ended) rafId = requestAnimationFrame(syncLoop);
+  }
+
+  function startPlay() {
+    clearTimeout(autoFlipTimer); wordAudio.pause();
+    audio.playbackRate = curSpeed;
+    if (audio.ended) audio.currentTime = 0;
+    audio.play().then(() => {
+      document.getElementById('playBtn').textContent = '⏸️ Tạm dừng';
+      cancelAnimationFrame(rafId); rafId = requestAnimationFrame(syncLoop);
+    }).catch(() => {});
+  }
+  function stopAudio() {
+    clearTimeout(autoFlipTimer); cancelAnimationFrame(rafId);
+    audio.pause(); wordAudio.pause();
+    document.getElementById('playBtn').textContent = '▶️ Nghe đọc';
+    clearHL();
+  }
+  function togglePlay() { if (audio.paused) startPlay(); else { audio.pause(); cancelAnimationFrame(rafId); document.getElementById('playBtn').textContent = '▶️ Nghe tiếp'; } }
+
+  // Quy tắc 2: Ưu tiên phát từ kho shared_words/, lỗi mạng thì fallback speechSynthesis
+  function speakCleanWord(key, fallback) {
+    wordAudio.pause();
+    const safeFn = key.replace(/[^a-z0-9]/g, '_');
+    wordAudio.src = `${MEDIA_BASE_URL}/shared_words/${safeFn}.mp3`;
+    wordAudio.currentTime = 0;
+    wordAudio.onerror = () => fallbackSpeech(fallback || key);
+    wordAudio.play().catch(() => fallbackSpeech(fallback || key));
+  }
+  function fallbackSpeech(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  }
+
+  function playSingleWord(tIdx, key, raw) {
+    stopAudio(); applyHL(tIdx, false); speakCleanWord(key, raw);
+    const m = (book.words || {})[key];
+    const bar = document.getElementById('wordLookupBar'), txt = document.getElementById('wordLookupText');
+    if (m && document.getElementById('showMeaningChk').checked) {
+      bar.classList.add('active-word');
+      txt.innerHTML = `🔊 <strong>${key}</strong> ${m.ipa ? `<span style="color:#475569;">${m.ipa}</span>` : ''} ${m.pos ? `<span style="color:#0369a1;">(${m.pos})</span>` : ''} → <strong style="color:#15803d;">${m.vi}</strong>`;
+    }
+  }
+
+  audio.addEventListener('ended', () => {
+    cancelAnimationFrame(rafId); document.getElementById('playBtn').textContent = '▶️ Nghe lại'; clearHL();
+    if (document.getElementById('autoFlipChk').checked) {
+      if (curIdx < book.pages.length - 1) autoFlipTimer = setTimeout(() => renderPage(curIdx + 1, true), 1000);
+      else autoFlipTimer = setTimeout(() => openQuiz(), 700);
+    }
+  });
+
+  function nextPage() { if (curIdx < book.pages.length - 1) renderPage(curIdx + 1, true); else openQuiz(); }
+  function setVoice(v) {
+    curVoice = v;
+    document.getElementById('vTeacherBtn').classList.toggle('active', v === 'teacher');
+    document.getElementById('vKidBtn').classList.toggle('active', v === 'kid');
+    renderPage(curIdx, !audio.paused);
+  }
+  function setSpeed(val) { curSpeed = parseFloat(val); audio.playbackRate = curSpeed; }
+
+  async function toggleRecord() {
+    const btn = document.getElementById('recBtn');
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop(); btn.classList.remove('recording'); btn.innerHTML = '🎤 <span class="m-hide">Thu âm đọc</span><span class="m-show">Thu âm</span>'; return;
+    }
+    stopAudio();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recChunks = []; mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const url = URL.createObjectURL(new Blob(recChunks, { type: 'audio/webm' }));
+        pageRecordings[curIdx] = url;
+        document.getElementById('recBar').style.display = 'flex';
+        document.getElementById('recPlayback').src = url;
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start(); btn.classList.add('recording'); btn.innerHTML = '⏹️ <span class="m-hide">Dừng thu âm</span><span class="m-show">Dừng</span>';
+    } catch { alert('Trình duyệt chưa được cấp quyền Micro.'); }
+  }
+
+  function openVocab() {
+    stopAudio();
+    const vocab = book.quiz.vocabulary || [];
+    document.getElementById('vocabList').innerHTML = vocab.length ? vocab.map(v => `
+      <div class="vocab-row">
+        <div>
+          <span class="vocab-word">${v.word}</span>
+          ${v.ipa ? `<span class="vocab-ipa">${v.ipa}</span>` : ''}
+          ${v.pos ? `<span class="vocab-pos">${v.pos}</span>` : ''}
+          <div class="vocab-vi">${v.vi || ''}</div>
+        </div>
+        <button class="speaker-btn" onclick="speakCleanWord('${v.key}', '${v.word.replace(/'/g, "\\'")}')">🔊</button>
+      </div>`).join('') : '<p>Chưa có danh sách từ vựng.</p>';
+    document.getElementById('vocabOverlay').classList.add('show');
+  }
+  function closeVocab() { wordAudio.pause(); document.getElementById('vocabOverlay').classList.remove('show'); }
+
+  let activeQuizQuestions = [];
+
+  function shuffleArr(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function openQuiz(retry = false) {
+    stopAudio();
+    if (!retry) {
+      const bank = (book.quiz && book.quiz.questions) || [];
+      if (!bank.length) {
+        document.getElementById('quizProgress').textContent = 'Thông báo Quiz';
+        document.getElementById('quizBody').innerHTML = `
+          <div style="text-align:center;padding:24px 12px;">
+            <div style="font-size:44px;margin-bottom:8px;">⏳</div>
+            <h3 style="margin-bottom:8px;">Bài học này chưa có câu hỏi Quiz</h3>
+            <p style="color:#64748b;font-size:14px;margin-bottom:16px;">Bộ câu hỏi đọc hiểu của cuốn sách này đang được cập nhật.</p>
+            <button class="nav-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeQuiz()">📖 Quay lại sách</button>
+          </div>`;
+        document.getElementById('quizOverlay').classList.add('show');
+        return;
+      }
+      // Bốc ngẫu nhiên tối đa 5 câu từ ngân hàng và đảo thứ tự đáp án A/B/C
+      activeQuizQuestions = shuffleArr(bank).slice(0, 5).map(q => {
+        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct_index }));
+        const mixed = shuffleArr(indexed);
+        return {
+          ...q,
+          options: mixed.map(x => x.text),
+          correct_index: mixed.findIndex(x => x.isCorrect),
+        };
+      });
+      qPool = activeQuizQuestions.map((_, i) => i);
+    } else {
+      qPool = [...qWrong];
+    }
+    qWrong = []; qIdx = 0;
+    document.getElementById('quizOverlay').classList.add('show');
+    renderQ();
+  }
+  function closeQuiz() { quizAudio.pause(); document.getElementById('quizOverlay').classList.remove('show'); }
+
+  function renderQ() {
+    qAnswered = false;
+    const realIdx = qPool[qIdx], q = activeQuizQuestions[realIdx];
+    document.getElementById('quizProgress').textContent = `Câu ${qIdx + 1} / ${qPool.length}`;
+    const imgHtml = q.image
+      ? `<div style="text-align:center;margin-bottom:12px;"><img src="${mediaBookUrl(q.image)}" style="max-width:100%;max-height:200px;border-radius:12px;border:1px solid #e2e8f0;object-fit:contain;" /></div>`
+      : '';
+    document.getElementById('quizBody').innerHTML = `
+      ${imgHtml}
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;">
+        <button class="speaker-btn" onclick="playQAudio(${realIdx})">🔊</button>
+        <h3 style="font-size:19px;margin-top:6px;">${q.question}</h3>
+      </div>
+      ${q.options.map((o, i) => `<button class="opt-btn" id="o_${i}" onclick="pick(${realIdx},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      <div class="explain-box" id="expBox"></div>
+      <div style="text-align:right;margin-top:12px;">
+        <button class="nav-btn btn-play" id="qNextBtn" style="display:none;" onclick="nextQ()">${qIdx===qPool.length-1?'Xem kết quả 🏆':'Câu tiếp ➡️'}</button>
+      </div>`;
+    playQAudio(realIdx);
+  }
+  function playQAudio(idx) { const q = activeQuizQuestions[idx]; if (q && q.audio) { quizAudio.src = mediaBookUrl(q.audio); quizAudio.play().catch(()=>{}); } }
+  function pick(realIdx, i) {
+    if (qAnswered) return; qAnswered = true;
+    const q = activeQuizQuestions[realIdx], ok = (i === q.correct_index);
+    document.getElementById('o_' + q.correct_index).classList.add('correct');
+    if (!ok) { document.getElementById('o_' + i).classList.add('wrong'); qWrong.push(realIdx); }
+    const exp = document.getElementById('expBox'); exp.style.display = 'block';
+    exp.innerHTML = (ok ? '✅ <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + (q.explanation_vi || '');
+    document.getElementById('qNextBtn').style.display = 'inline-flex';
+  }
+  function nextQ() {
+    quizAudio.pause();
+    if (qIdx < qPool.length - 1) { qIdx++; renderQ(); return; }
+    const allRight = qWrong.length === 0;
+    if (allRight && !earnedStars) {
+      stars += 50; earnedStars = true; document.getElementById('starCount').textContent = stars;
+      try {
+        const done = JSON.parse(localStorage.getItem('razkids_done_test') || '{}');
+        done[book.slug] = true;
+        localStorage.setItem('razkids_done_test', JSON.stringify(done));
+      } catch {}
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'TA247_LESSON_COMPLETED', source: 'razkids', slug: book.slug, level: book.level }, '*');
+      }
+    }
+    document.getElementById('quizProgress').textContent = 'Kết quả Quiz';
+    document.getElementById('quizBody').innerHTML = `
+      <div style="text-align:center;padding:12px;">
+        <div style="font-size:52px;">${allRight ? '🏆' : '💪'}</div>
+        <h2 style="margin:8px 0;">${allRight ? 'Xuất sắc! Đúng 100%!' : 'Gần đạt rồi!'}</h2>
+        <p style="margin-bottom:16px;color:#475569;">${allRight ? 'Bạn nhận được +50 ⭐!' : `Còn ${qWrong.length} câu chưa đúng, hãy thử lại nhé!`}</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          ${!allRight ? `<button class="nav-btn btn-quiz-cta" onclick="openQuiz(true)">🔁 Làm lại ${qWrong.length} câu sai</button>` : ''}
+          <button class="nav-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeQuiz()">📖 Quay lại sách</button>
+        </div>
+      </div>`;
+  }
+
+// Vuốt trái / phải trên thẻ sách để lật trang trên mobile (khóa chống nhầm khi cuộn dọc)
+  let touchStartX = 0, touchStartY = 0;
+  const bookCardEl = document.getElementById('bookCard');
+  bookCardEl.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  bookCardEl.addEventListener('touchend', e => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && curIdx < book.pages.length - 1) renderPage(curIdx + 1, true);
+      else if (dx > 0 && curIdx > 0) renderPage(curIdx - 1, true);
+    }
+  }, { passive: true });
+
+  boot();
+</script>
+</body>
+</html>
