@@ -1143,5 +1143,170 @@
     "ipa": "/ˈmæni/",
     "pos": "n.",
     "vi": "nhiều"
+  },
+  "carts": {
+    "ipa": "/kɑːts/",
+    "pos": "n.",
+    "vi": "xe đẩy"
+  },
+  "fruits": {
+    "ipa": "/fɹuːts/",
+    "pos": "n.",
+    "vi": "trái cây"
+  },
+  "vegetables": {
+    "ipa": "/ˈvɛd͡ʒtəbəlz/",
+    "pos": "n.",
+    "vi": "rau"
+  },
+  "bread": {
+    "ipa": "/bɹeːd/",
+    "pos": "n.",
+    "vi": "bánh mỳ"
+  },
+  "cereal": {
+    "ipa": "[ˈsɪəɹiːəɫ]",
+    "pos": "n.",
+    "vi": "ngũ cốc"
+  },
+  "meat": {
+    "ipa": "/miːt/",
+    "pos": "n.",
+    "vi": "thịt"
+  },
+  "eggs": {
+    "ipa": "/ɛɡz/",
+    "pos": "n.",
+    "vi": "trứng"
+  },
+  "checkout": {
+    "ipa": "",
+    "pos": "n.",
+    "vi": "thanh toán"
+  },
+  "smile": {
+    "ipa": "/ˈsmaɪ.əl/",
+    "pos": "n.",
+    "vi": "nụ cười"
+  },
+  "hug": {
+    "ipa": "/hʌɡ/",
+    "pos": "n.",
+    "vi": "ôm"
+  },
+  "pat": {
+    "ipa": "/pæt/",
+    "pos": "n.",
+    "vi": "vỗ về"
+  },
+  "card": {
+    "ipa": "/kaːd/",
+    "pos": "n.",
+    "vi": "thẻ"
+  },
+  "gift": {
+    "ipa": "/ɡɪft/",
+    "pos": "n.",
+    "vi": "quà"
+  },
+  "kiss": {
+    "ipa": "/kɪs/",
+    "pos": "v.",
+    "vi": "hôn"
+  },
+  "wink": {
+    "ipa": "/ˈwɪŋk/",
+    "pos": "n.",
+    "vi": "nháy mắt"
+  },
+  "lick": {
+    "ipa": "/lɪk/",
+    "pos": "n.",
+    "vi": "liếm"
+  },
+  "cake": {
+    "ipa": "/keɪk/",
+    "pos": "n.",
+    "vi": "bánh ngọt"
+  },
+  "cookie": {
+    "ipa": "/ˈkuːki/",
+    "pos": "n.",
+    "vi": "bánh quy"
+  },
+  "cupcake": {
+    "ipa": "/ˈkʌpkeɪk/",
+    "pos": "n.",
+    "vi": "bánh nướng nhỏ"
+  },
+  "cream": {
+    "ipa": "/kɹiːm/",
+    "pos": "n.",
+    "vi": "kem"
+  },
+  "pie": {
+    "ipa": "/paɪ/",
+    "pos": "n.",
+    "vi": "bánh"
+  },
+  "brownie": {
+    "ipa": "/ˈbɹaʊni/",
+    "pos": "n.",
+    "vi": "bánh hạnh nhân"
+  },
+  "candy": {
+    "ipa": "/ˈkændi/",
+    "pos": "n.",
+    "vi": "kẹo"
+  },
+  "belly": {
+    "ipa": "/bɛli/",
+    "pos": "n.",
+    "vi": "bụng"
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n.",
+    "vi": "ngày"
+  },
+  "bowl": {
+    "ipa": "/bəʊɫ/",
+    "pos": "n.",
+    "vi": "cái bát"
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n.",
+    "vi": "hộp"
+  },
+  "bow": {
+    "ipa": "/bəʊ/",
+    "pos": "n.",
+    "vi": "cây cung"
+  },
+  "walk": {
+    "ipa": "/wɔːk/",
+    "pos": "v.",
+    "vi": "đi bộ"
+  },
+  "bench": {
+    "ipa": "/bɛntʃ/",
+    "pos": "n.",
+    "vi": "băng ghế dự bị"
+  },
+  "door": {
+    "ipa": "/dɔː/",
+    "pos": "n.",
+    "vi": "cửa"
+  },
+  "steps": {
+    "ipa": "/stɛps/",
+    "pos": "n.",
+    "vi": "bước"
+  },
+  "window": {
+    "ipa": "/ˈwɪndəʊ/",
+    "pos": "n.",
+    "vi": "cửa sổ"
   }
 }

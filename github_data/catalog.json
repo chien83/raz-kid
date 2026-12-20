@@ -70,6 +70,20 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-my-gift-for-mom",
+    "level": "AA",
+    "title": "My Gift for Mom",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-my-school-bus",
+    "level": "AA",
+    "title": "My School Bus",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-on",
     "level": "AA",
     "title": "On",
@@ -115,6 +129,13 @@
     "slug": "level-aa-play-ball",
     "level": "AA",
     "title": "Play Ball!",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-show-some-love",
+    "level": "AA",
+    "title": "Show Some Love",
     "pages_count": 9,
     "cover": "page_00.webp"
   },
@@ -203,9 +224,23 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-the-supermarket",
+    "level": "AA",
+    "title": "The Supermarket",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-the-trip",
     "level": "AA",
     "title": "The Trip",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-too-many-sweets",
+    "level": "AA",
+    "title": "Too Many Sweets",
     "pages_count": 9,
     "cover": "page_00.webp"
   },
