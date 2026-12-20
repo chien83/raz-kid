@@ -7,6 +7,13 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-counting-bugs",
+    "level": "AA",
+    "title": "Counting Bugs",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-counting-letters",
     "level": "AA",
     "title": "Counting Letters",
@@ -91,6 +98,13 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-pasta",
+    "level": "AA",
+    "title": "Pasta!",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-pets",
     "level": "AA",
     "title": "Pets",
@@ -129,6 +143,13 @@
     "slug": "level-aa-the-backyard",
     "level": "AA",
     "title": "The Backyard",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-the-book",
+    "level": "AA",
+    "title": "The Book",
     "pages_count": 9,
     "cover": "page_00.webp"
   },
@@ -182,6 +203,13 @@
     "cover": "page_00.webp"
   },
   {
+    "slug": "level-aa-the-trip",
+    "level": "AA",
+    "title": "The Trip",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
     "slug": "level-aa-toys",
     "level": "AA",
     "title": "Toys",
@@ -192,6 +220,13 @@
     "slug": "level-aa-under",
     "level": "AA",
     "title": "Under",
+    "pages_count": 9,
+    "cover": "page_00.webp"
+  },
+  {
+    "slug": "level-aa-water",
+    "level": "AA",
+    "title": "Water",
     "pages_count": 9,
     "cover": "page_00.webp"
   },

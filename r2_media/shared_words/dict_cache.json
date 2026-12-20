@@ -1003,5 +1003,145 @@
     "ipa": "/bækˈjɑːd/",
     "pos": "n.",
     "vi": "sân sau"
+  },
+  "aa": {
+    "ipa": "/ˈɑː.ɑː/",
+    "pos": "n.",
+    "vi": "aaa"
+  },
+  "long": {
+    "ipa": "/ˈlɔːŋ/",
+    "pos": "n.",
+    "vi": "dài"
+  },
+  "pasta": {
+    "ipa": "/ˈpɐːstə/",
+    "pos": "n.",
+    "vi": "mì ống"
+  },
+  "short": {
+    "ipa": "/ʃoːt/",
+    "pos": "n.",
+    "vi": "ngắn"
+  },
+  "red": {
+    "ipa": "/ɹɛd/",
+    "pos": "n.",
+    "vi": "màu đỏ"
+  },
+  "green": {
+    "ipa": "/ɡɹiːn/",
+    "pos": "adj.",
+    "vi": "màu xanh lá"
+  },
+  "wide": {
+    "ipa": "/wɑed/",
+    "pos": "n.",
+    "vi": "rộng"
+  },
+  "thin": {
+    "ipa": "/ˈθɪn/",
+    "pos": "n.",
+    "vi": "gầy"
+  },
+  "curly": {
+    "ipa": "/ˈkɜːli/",
+    "pos": "n.",
+    "vi": "quăn"
+  },
+  "yummy": {
+    "ipa": "/ˈjʌm.i/",
+    "pos": "adj.",
+    "vi": "ngon"
+  },
+  "clothes": {
+    "ipa": "/kləʊ(ð)z/",
+    "pos": "n.",
+    "vi": "quần áo"
+  },
+  "suitcase": {
+    "ipa": "/ˈsutkeɪs/",
+    "pos": "n.",
+    "vi": "va li"
+  },
+  "map": {
+    "ipa": "/mæp/",
+    "pos": "n.",
+    "vi": "bản đồ"
+  },
+  "seat": {
+    "ipa": "/siːt/",
+    "pos": "n.",
+    "vi": "ghế"
+  },
+  "belt": {
+    "ipa": "/bɛlt/",
+    "pos": "n.",
+    "vi": "thắt lưng"
+  },
+  "grandparents": {
+    "ipa": "",
+    "pos": "v.",
+    "vi": "ông bà"
+  },
+  "lake": {
+    "ipa": "/leɪk/",
+    "pos": "n.",
+    "vi": "hồ"
+  },
+  "river": {
+    "ipa": "/ˈɹɪvə/",
+    "pos": "n.",
+    "vi": "dòng sông"
+  },
+  "number": {
+    "ipa": "/ˈnʌmbə/",
+    "pos": "n.",
+    "vi": "con số"
+  },
+  "pages": {
+    "ipa": "/ˈpeɪdʒɪz/",
+    "pos": "n.",
+    "vi": "trang"
+  },
+  "title": {
+    "ipa": "/ˈtaɪtl̩/",
+    "pos": "n.",
+    "vi": "tiêu đề"
+  },
+  "front": {
+    "ipa": "/fɹʌnt/",
+    "pos": "n.",
+    "vi": "đằng trước"
+  },
+  "cover": {
+    "ipa": "/ˈkʌvə/",
+    "pos": "n.",
+    "vi": "che phủ"
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n.",
+    "vi": "mặt sau"
+  },
+  "page": {
+    "ipa": "/peɪd͡ʒ/",
+    "pos": "n.",
+    "vi": "trang"
+  },
+  "bugs": {
+    "ipa": "/bʌɡz/",
+    "pos": "n.",
+    "vi": "lỗi"
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adj.",
+    "vi": "Vì thế"
+  },
+  "many": {
+    "ipa": "/ˈmæni/",
+    "pos": "n.",
+    "vi": "nhiều"
   }
 }
